@@ -4,6 +4,10 @@ import type {
   ProgrammingLanguage,
   SubmissionStatus,
 } from '@/types';
+import heroWorkspaceImg from '@/assets/images/hero_engineering_workspace_1798133292220.jpg';
+import aboutStudioImg from '@/assets/images/about_collaboration_studio_1798133292909.jpg';
+import studentAvatarImg from '@/assets/images/avatar_student_preview_1798133290479.jpg';
+import adminAvatarImg from '@/assets/images/avatar_admin_preview_1798133293733.jpg';
 
 export const APP_IDENTITY = {
   name: 'SkillProof',
@@ -59,10 +63,10 @@ export const SUBMISSION_STATUS_LABELS: Record<SubmissionStatus, string> = {
 };
 
 export const ASSET_IMAGES = {
-  heroWorkspace: '/src/assets/images/hero_engineering_workspace_1798133292220.jpg',
-  aboutStudio: '/src/assets/images/about_collaboration_studio_1798133292909.jpg',
-  studentAvatar: '/src/assets/images/avatar_student_preview_1798133290479.jpg',
-  adminAvatar: '/src/assets/images/avatar_admin_preview_1798133293733.jpg',
+  heroWorkspace: heroWorkspaceImg,
+  aboutStudio: aboutStudioImg,
+  studentAvatar: studentAvatarImg,
+  adminAvatar: adminAvatarImg,
 } as const;
 
 export const API_CONFIG = {
