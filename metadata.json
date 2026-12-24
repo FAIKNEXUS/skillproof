@@ -1,0 +1,6 @@
+{
+  "name": "SkillProof",
+  "description": "Proof of Skill, Not Just Certificates. An AI-assisted, evidence-based programming assessment and Skill Profile platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
