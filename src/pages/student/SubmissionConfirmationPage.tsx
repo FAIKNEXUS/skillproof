@@ -19,9 +19,9 @@ export function SubmissionConfirmationPage({
 
   return (
     <div className="mx-auto max-w-2xl space-y-6 py-4">
-      <Card className="p-8 space-y-6 rounded-3xl">
+      <Card className="p-8 space-y-6 rounded-2xl">
         <div className="flex items-start gap-4">
-          <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[#E6F6EE] text-[#12A26B] shrink-0">
+          <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[#ECFDF5] text-[#0D9468] shrink-0">
             <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
           </span>
           <div>

@@ -35,7 +35,7 @@ export function AdminStudentsPage() {
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           aria-label="Search students"
-          className="rounded-full border border-[#E6E2DC] bg-white px-4 py-2 text-sm text-[#0E1525] placeholder:text-[#6B7487] w-full sm:w-64 focus-visible:outline-2 focus-visible:outline-[#5B4BFF]"
+          className="rounded-full border border-[#E6E2DC] bg-white px-4 py-2 text-sm text-[#0E1525] placeholder:text-[#667085] w-full sm:w-64 focus-visible:outline-2 focus-visible:outline-[#5B4BFF]"
         />
       </div>
 
@@ -46,7 +46,7 @@ export function AdminStudentsPage() {
       <Card padded={false} className="overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <thead className="bg-[#FBFAF8] border-b border-[#E6E2DC] text-xs font-semibold text-[#6B7487]">
+            <thead className="bg-[#FBFAF8] border-b border-[#E6E2DC] text-xs font-semibold text-[#667085]">
               <tr>
                 <th className="px-5 py-3.5">Student</th>
                 <th className="px-5 py-3.5">College & Department</th>
@@ -61,11 +61,11 @@ export function AdminStudentsPage() {
                 <tr key={stu.id} className="hover:bg-[#FBFAF8] transition-colors">
                   <td className="px-5 py-3.5">
                     <p className="font-medium text-[#0E1525]">{stu.fullName}</p>
-                    <p className="text-xs text-[#6B7487] font-mono">{stu.emailMasked}</p>
+                    <p className="text-xs text-[#667085] font-mono">{stu.emailMasked}</p>
                   </td>
                   <td className="px-5 py-3.5 text-[#3A4458]">
                     <p className="text-sm text-[#0E1525]">{stu.college}</p>
-                    <p className="text-xs text-[#6B7487]">
+                    <p className="text-xs text-[#667085]">
                       {stu.department} · Class of {stu.academicYear}
                     </p>
                   </td>
@@ -80,7 +80,7 @@ export function AdminStudentsPage() {
                       {stu.profileVisibility}
                     </StatusChip>
                   </td>
-                  <td className="px-5 py-3.5 text-right font-mono text-xs tabular-nums text-[#6B7487]">
+                  <td className="px-5 py-3.5 text-right font-mono text-xs tabular-nums text-[#667085]">
                     {stu.joinedAt}
                   </td>
                 </tr>

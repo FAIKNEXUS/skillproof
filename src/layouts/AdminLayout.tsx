@@ -56,14 +56,14 @@ export function AdminLayout({
           <button
             type="button"
             onClick={() => handleNav('/')}
-            className="font-display text-lg font-bold tracking-tight text-[#0E1525] cursor-pointer"
+            className="font-display text-xl font-bold tracking-[-0.03em] text-[#0E1525] cursor-pointer"
           >
             {APP_IDENTITY.name}
           </button>
           <button
             type="button"
             onClick={() => setSidebarOpen(false)}
-            className="lg:hidden rounded-full p-1.5 text-[#6B7487] hover:bg-[#F3F1EE] cursor-pointer"
+            className="lg:hidden rounded-full p-1.5 text-[#667085] hover:bg-[#F3F1EE] cursor-pointer"
             aria-label="Close navigation"
           >
             <X className="h-5 w-5" />
@@ -71,7 +71,7 @@ export function AdminLayout({
         </div>
 
         <div className="px-5 pt-5 pb-2">
-          <p className="text-[11px] font-medium text-[#6B7487]">Admin Console · Preview</p>
+          <p className="text-[11px] font-medium text-[#667085]">Admin Console · Preview</p>
         </div>
 
         <nav className="px-3 space-y-1" aria-label="Admin navigation">
@@ -83,10 +83,10 @@ export function AdminLayout({
                 key={item.path}
                 type="button"
                 onClick={() => handleNav(item.path)}
-                className={`flex w-full items-center justify-between gap-2 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors cursor-pointer ${
+                className={`flex w-full items-center justify-between gap-2 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-all cursor-pointer ${
                   active
-                    ? 'bg-[#0E1525] text-white shadow-[0_4px_12px_-4px_rgba(14,21,37,0.3)]'
-                    : 'text-[#3A4458] hover:bg-[#F3F1EE] hover:text-[#0E1525]'
+                    ? 'sp-btn-dark text-white'
+                    : 'text-[#384152] hover:bg-[#F3F1EE] hover:text-[#0E1525]'
                 }`}
               >
                 <span className="flex items-center gap-3 min-w-0">
@@ -98,7 +98,7 @@ export function AdminLayout({
                     className={`rounded-full px-2 py-0.5 font-mono text-[11px] tabular-nums ${
                       active
                         ? 'bg-white/20 text-white'
-                        : 'bg-[#FFF4DB] text-[#A46600]'
+                        : 'bg-[#FFFBEB] text-[#9A5B06]'
                     }`}
                   >
                     {pendingReviews}
@@ -113,7 +113,7 @@ export function AdminLayout({
           <button
             type="button"
             onClick={() => handleNav('/student/dashboard')}
-            className="flex w-full items-center gap-3 rounded-xl px-2.5 py-2 text-xs font-medium text-[#6B7487] hover:bg-[#F3F1EE] hover:text-[#0E1525] transition-colors cursor-pointer"
+            className="flex w-full items-center gap-3 rounded-xl px-2.5 py-2 text-xs font-medium text-[#667085] hover:bg-[#F3F1EE] hover:text-[#0E1525] transition-colors cursor-pointer"
           >
             <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>Switch to Student Portal</span>
@@ -130,7 +130,7 @@ export function AdminLayout({
           />
           <div className="min-w-0">
             <p className="truncate text-sm font-medium text-[#0E1525]">Reviewer Preview</p>
-            <p className="truncate text-xs text-[#6B7487]">Invite-only role (planned)</p>
+            <p className="truncate text-xs text-[#667085]">Invite-only role (planned)</p>
           </div>
         </div>
       </div>
@@ -145,7 +145,7 @@ export function AdminLayout({
 
       {sidebarOpen ? (
         <div
-          className="fixed inset-0 z-50 flex lg:hidden bg-[#0E1525]/35 backdrop-blur-[2px]"
+          className="fixed inset-0 z-50 flex lg:hidden bg-[#0E1525]/40 backdrop-blur-[2px]"
           onClick={() => setSidebarOpen(false)}
         >
           <div className="w-64 max-w-[82vw] h-full" onClick={(e) => e.stopPropagation()}>
@@ -155,7 +155,7 @@ export function AdminLayout({
       ) : null}
 
       <div className="flex-1 flex flex-col min-w-0">
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-4 glass-nav px-4 sm:px-6 lg:px-8">
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-4 sp-header px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
@@ -166,8 +166,8 @@ export function AdminLayout({
               <Menu className="h-4 w-4" />
             </button>
             <div className="flex items-center gap-2 text-sm min-w-0">
-              <span className="text-[#6B7487] hidden sm:inline whitespace-nowrap">Admin</span>
-              <span className="text-[#D5CFC6] hidden sm:inline" aria-hidden="true">/</span>
+              <span className="text-[#667085] hidden sm:inline whitespace-nowrap">Admin</span>
+              <span className="text-[#D5CFC5] hidden sm:inline" aria-hidden="true">/</span>
               <span className="font-display font-semibold text-[#0E1525] truncate">
                 {breadcrumb}
               </span>

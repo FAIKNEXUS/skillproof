@@ -59,7 +59,7 @@ export function AdminAssessmentsPage() {
       </DemoNotice>
 
       {notice ? (
-        <div className="rounded-2xl border border-[#C6EBD8] bg-[#E6F6EE] px-4 py-3 text-xs font-medium text-[#0E7F53]">
+        <div className="rounded-2xl border border-[#BCEAD8] bg-[#ECFDF5] px-4 py-3 text-xs font-medium text-[#0A7A56]">
           {notice}
         </div>
       ) : null}
@@ -72,7 +72,7 @@ export function AdminAssessmentsPage() {
           >
             <div className="space-y-2 min-w-0">
               <div className="flex flex-wrap items-center gap-2 text-xs">
-                <StatusChip tone={item.type === 'bug_fixing' ? 'iris' : 'neutral'}>
+                <StatusChip tone={item.type === 'bug_fixing' ? 'primary' : 'neutral'}>
                   {ASSESSMENT_TYPE_LABELS[item.type]}
                 </StatusChip>
                 <StatusChip tone="neutral">{DIFFICULTY_LABELS[item.difficulty]}</StatusChip>
@@ -87,7 +87,7 @@ export function AdminAssessmentsPage() {
                 >
                   {item.status}
                 </StatusChip>
-                <span className="font-mono text-[#6B7487] tabular-nums">
+                <span className="font-mono text-[#667085] tabular-nums">
                   {item.estimatedDurationMinutes} min
                 </span>
               </div>
@@ -95,7 +95,7 @@ export function AdminAssessmentsPage() {
               <p className="font-mono text-xs text-[#3A4458]">
                 {item.supportedLanguages.join(' · ')}
               </p>
-              <p className="text-xs text-[#6B7487] flex items-center gap-1.5 pt-0.5 tabular-nums">
+              <p className="text-xs text-[#667085] flex items-center gap-1.5 pt-0.5 tabular-nums">
                 <Lock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 {item.sampleTests.length} public sample ·{' '}
                 {item.adminHiddenTestSummaries?.length ?? 0} private hidden test group(s)
@@ -109,7 +109,7 @@ export function AdminAssessmentsPage() {
               {item.status !== 'published' ? (
                 <Button
                   size="sm"
-                  variant="iris"
+                  variant="primary"
                   onClick={() => handleStatusChange(item.id, 'published', item.title)}
                 >
                   Publish

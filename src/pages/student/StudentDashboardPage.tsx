@@ -24,24 +24,23 @@ export function StudentDashboardPage({ onNavigate }: StudentDashboardPageProps) 
 
   return (
     <div className="space-y-7">
-      {/* Subtle pastel welcome hero card */}
-      <div className="rounded-3xl border border-[#E6E2DC] mesh-soft-surface p-6 sm:p-8 flex flex-col sm:flex-row sm:items-end justify-between gap-5 shadow-[0_1px_2px_rgba(14,21,37,0.03),0_14px_38px_-24px_rgba(14,21,37,0.14)]">
+      <div className="rounded-2xl border border-[#E6E2DC] sp-band-tint p-6 sm:p-8 shadow-[0_1px_2px_rgba(14,21,37,0.03),0_16px_38px_-22px_rgba(14,21,37,0.14)] flex flex-col sm:flex-row sm:items-end justify-between gap-5">
         <div>
-          <StatusChip tone="iris" className="bg-white/80 mb-3">
+          <p className="text-xs font-semibold text-[#5B4BFF] mb-2">
             Student Workspace · Preview
-          </StatusChip>
-          <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#0E1525]">
+          </p>
+          <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-[#0E1525]">
             Welcome back, {studentProfile.fullName}
           </h1>
-          <p className="mt-1.5 text-sm text-[#3A4458]">
+          <p className="mt-1.5 text-sm text-[#384152]">
             Track practical assessments, inspect evaluation feedback, and control your Skill Profile sharing.
           </p>
         </div>
         <div className="flex flex-wrap gap-2.5 shrink-0">
-          <Button variant="glass" size="sm" onClick={() => onNavigate('/student/profile')}>
+          <Button variant="outline" size="sm" onClick={() => onNavigate('/student/profile')}>
             Edit Profile
           </Button>
-          <Button size="sm" onClick={() => onNavigate('/student/assessments')}>
+          <Button variant="primary" size="sm" onClick={() => onNavigate('/student/assessments')}>
             Explore Assessments
           </Button>
         </div>
@@ -54,25 +53,25 @@ export function StudentDashboardPage({ onNavigate }: StudentDashboardPageProps) 
       {/* Summary metrics strip */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <Card className="p-5">
-          <p className="text-xs text-[#6B7487]">Available Assessments</p>
+          <p className="text-xs text-[#667085]">Available Assessments</p>
           <p className="mt-2 font-display text-3xl font-bold text-[#0E1525] tabular-nums">
             {publishedAssessments.length}
           </p>
         </Card>
         <Card className="p-5">
-          <p className="text-xs text-[#6B7487]">Active Assessments</p>
+          <p className="text-xs text-[#667085]">Active Assessments</p>
           <p className="mt-2 font-display text-3xl font-bold text-[#0E1525] tabular-nums">
             {inProgress.length}
           </p>
         </Card>
         <Card className="p-5">
-          <p className="text-xs text-[#6B7487]">Completed</p>
-          <p className="mt-2 font-display text-3xl font-bold text-[#12A26B] tabular-nums">
+          <p className="text-xs text-[#667085]">Completed</p>
+          <p className="mt-2 font-display text-3xl font-bold text-[#0D9468] tabular-nums">
             {completed.length}
           </p>
         </Card>
         <Card className="p-5">
-          <p className="text-xs text-[#6B7487]">Profile Completion</p>
+          <p className="text-xs text-[#667085]">Profile Completion</p>
           <p className="mt-2 font-display text-3xl font-bold text-[#5B4BFF] tabular-nums">
             {profileCompletion}%
           </p>
@@ -96,7 +95,7 @@ export function StudentDashboardPage({ onNavigate }: StudentDashboardPageProps) 
           </div>
 
           {mySubmissions.length === 0 ? (
-            <p className="text-sm text-[#6B7487] py-6 border-t border-[#F3F1EE]">
+            <p className="text-sm text-[#667085] py-6 border-t border-[#F3F1EE]">
               You have not started any assessments yet.
             </p>
           ) : (
@@ -110,7 +109,7 @@ export function StudentDashboardPage({ onNavigate }: StudentDashboardPageProps) 
                     <p className="text-sm font-medium text-[#0E1525] truncate">
                       {sub.assessmentTitle}
                     </p>
-                    <div className="flex flex-wrap items-center gap-2 text-xs text-[#6B7487]">
+                    <div className="flex flex-wrap items-center gap-2 text-xs text-[#667085]">
                       <span className="font-mono text-[#3A4458]">{sub.language}</span>
                       <StatusChip
                         tone={
@@ -118,7 +117,7 @@ export function StudentDashboardPage({ onNavigate }: StudentDashboardPageProps) 
                             ? 'positive'
                             : sub.status === 'in_progress'
                               ? 'caution'
-                              : 'iris'
+                              : 'primary'
                         }
                       >
                         {SUBMISSION_STATUS_LABELS[sub.status]}
@@ -178,9 +177,9 @@ export function StudentDashboardPage({ onNavigate }: StudentDashboardPageProps) 
                 Profile Sharing
               </h2>
               {studentProfile.visibility.isPublic ? (
-                <ShieldCheck className="h-4 w-4 text-[#12A26B]" aria-hidden="true" />
+                <ShieldCheck className="h-4 w-4 text-[#0D9468]" aria-hidden="true" />
               ) : (
-                <Lock className="h-4 w-4 text-[#6B7487]" aria-hidden="true" />
+                <Lock className="h-4 w-4 text-[#667085]" aria-hidden="true" />
               )}
             </div>
             <p className="text-sm text-[#3A4458] leading-relaxed">
@@ -191,13 +190,13 @@ export function StudentDashboardPage({ onNavigate }: StudentDashboardPageProps) 
               . You control which fields and completed assessments appear on your public link.
             </p>
             <div className="space-y-1.5 pt-1">
-              <div className="flex items-center justify-between text-xs text-[#6B7487]">
+              <div className="flex items-center justify-between text-xs text-[#667085]">
                 <span>Profile completeness</span>
                 <span className="font-mono tabular-nums text-[#0E1525]">{profileCompletion}%</span>
               </div>
               <div className="h-2 w-full rounded-full bg-[#F3F1EE] overflow-hidden">
                 <div
-                  className="h-full bg-gradient-to-r from-[#5B4BFF] to-[#8FD3FF] rounded-full transition-all"
+                  className="h-full bg-gradient-to-r from-[#5B4BFF] to-[#63A9FF] rounded-full transition-all"
                   style={{ width: `${profileCompletion}%` }}
                 />
               </div>
@@ -215,13 +214,13 @@ export function StudentDashboardPage({ onNavigate }: StudentDashboardPageProps) 
 
           <Card className="space-y-3">
             <h2 className="font-display text-base font-semibold text-[#0E1525]">Skill Summary</h2>
-            <p className="text-xs text-[#6B7487]">
+            <p className="text-xs text-[#667085]">
               Languages:{' '}
               <span className="font-mono font-medium text-[#0E1525]">
                 {studentProfile.programmingLanguages.join(' · ')}
               </span>
             </p>
-            <p className="text-xs text-[#6B7487]">
+            <p className="text-xs text-[#667085]">
               Focus areas:{' '}
               <span className="font-medium text-[#3A4458]">
                 {studentProfile.skills.join(' · ')}

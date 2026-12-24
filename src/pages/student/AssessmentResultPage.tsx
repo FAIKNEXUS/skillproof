@@ -21,7 +21,7 @@ export function AssessmentResultPage({ submissionId, onNavigate }: AssessmentRes
   if (!submission || !submission.evaluation) {
     return (
       <Card>
-        <p className="text-sm text-[#6B7487]">No evaluated result preview found yet.</p>
+        <p className="text-sm text-[#667085]">No evaluated result preview found yet.</p>
         <Button className="mt-4" onClick={() => onNavigate('/student/dashboard')}>
           Back to Dashboard
         </Button>
@@ -36,31 +36,31 @@ export function AssessmentResultPage({ submissionId, onNavigate }: AssessmentRes
       <button
         type="button"
         onClick={() => onNavigate('/student/dashboard')}
-        className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6B7487] hover:text-[#0E1525] cursor-pointer"
+        className="inline-flex items-center gap-1.5 text-sm font-medium text-[#667085] hover:text-[#0E1525] cursor-pointer"
       >
         <ArrowLeft className="h-4 w-4" aria-hidden="true" />
         Back to Dashboard
       </button>
 
-      <div className="rounded-3xl border border-[#E6E2DC] mesh-soft-surface p-6 sm:p-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div className="rounded-2xl border border-[#E6E2DC] sp-band-tint p-6 sm:p-8 shadow-[0_1px_2px_rgba(14,21,37,0.03),0_16px_38px_-22px_rgba(14,21,37,0.14)] flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div className="space-y-2">
-          <StatusChip tone="iris" className="bg-white/85">
+          <p className="text-xs font-semibold text-[#5B4BFF]">
             Assessment Result Preview
-          </StatusChip>
-          <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#0E1525]">
+          </p>
+          <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-[#0E1525]">
             {submission.assessmentTitle}
           </h1>
-          <p className="text-xs text-[#3A4458] font-mono">
+          <p className="text-xs text-[#384152] font-mono">
             {submission.language} · Submitted {submission.submittedAt} · Confidence:{' '}
             {ev.confidenceLevel === 'high' ? 'Standard' : 'Flagged for human review'}
           </p>
         </div>
 
         <div className="text-left sm:text-right shrink-0">
-          <p className="text-xs text-[#6B7487]">Overall Weighted Score (Demo)</p>
+          <p className="text-xs text-[#667085]">Overall Weighted Score (Demo)</p>
           <p className="font-display text-4xl font-bold text-[#0E1525] tabular-nums">
             {ev.totalScore}
-            <span className="text-lg font-medium text-[#6B7487]"> / 100</span>
+            <span className="text-lg font-medium text-[#667085]"> / 100</span>
           </p>
         </div>
       </div>
@@ -78,7 +78,7 @@ export function AssessmentResultPage({ submissionId, onNavigate }: AssessmentRes
           aiCodeQualityScore={ev.aiCodeQualityScore}
           followUpInterviewScore={ev.followUpInterviewScore}
         />
-        <p className="text-xs text-[#6B7487] pt-3 border-t border-[#F3F1EE] tabular-nums">
+        <p className="text-xs text-[#667085] pt-3 border-t border-[#F3F1EE] tabular-nums">
           Hidden automated tests passed: {ev.hiddenTestsPassed} of {ev.hiddenTestsTotal} server-side cases. Test contents remain private to protect assessment integrity.
         </p>
       </Card>
@@ -126,7 +126,7 @@ export function AssessmentResultPage({ submissionId, onNavigate }: AssessmentRes
           <p className="text-sm text-[#3A4458] leading-relaxed">{ev.followUpSummary}</p>
 
           <div className="pt-3 border-t border-[#F3F1EE] space-y-4">
-            <p className="text-xs text-[#6B7487]">
+            <p className="text-xs text-[#667085]">
               Private student view only — interview questions and answers are never shown on public Skill Profiles.
             </p>
             {ev.followUpQuestions.map((fq) => (
@@ -136,7 +136,7 @@ export function AssessmentResultPage({ submissionId, onNavigate }: AssessmentRes
               >
                 <p className="text-xs font-medium text-[#5B4BFF]">{fq.focusArea}</p>
                 <p className="text-sm font-medium text-[#0E1525]">{fq.question}</p>
-                <p className="text-xs leading-relaxed text-[#6B7487]">
+                <p className="text-xs leading-relaxed text-[#667085]">
                   Response preview: “{fq.studentResponsePreview}”
                 </p>
               </div>

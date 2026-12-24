@@ -22,7 +22,7 @@ export function AdminSettingsPage() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <Card className="space-y-4">
           <div className="flex items-center gap-2.5">
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[#EEEBFF] text-[#5B4BFF]">
+            <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[#F1EFFD] text-[#5B4BFF]">
               <Shield className="h-4 w-4" aria-hidden="true" />
             </span>
             <h2 className="font-display text-base font-semibold text-[#0E1525]">
@@ -32,7 +32,7 @@ export function AdminSettingsPage() {
           <p className="text-sm text-[#3A4458] leading-relaxed">
             Admin accounts cannot be self-registered. New admin accounts require a signed invitation issued by an already authorized admin and validated by the FastAPI backend.
           </p>
-          <p className="text-xs text-[#6B7487] pt-3 border-t border-[#F3F1EE]">
+          <p className="text-xs text-[#667085] pt-3 border-t border-[#F3F1EE]">
             API connection mode:{' '}
             <span className="font-mono font-medium text-[#0E1525]">
               {API_CONFIG.isBackendConnected
@@ -53,25 +53,25 @@ export function AdminSettingsPage() {
           </div>
           <dl className="space-y-2.5 text-sm divide-y divide-[#F3F1EE]">
             <div className="flex justify-between py-2">
-              <dt className="text-[#6B7487]">Hidden automated tests</dt>
+              <dt className="text-[#667085]">Hidden automated tests</dt>
               <dd className="font-mono font-semibold text-[#5B4BFF] tabular-nums">
                 {EVALUATION_WEIGHTS.hiddenTests}%
               </dd>
             </div>
             <div className="flex justify-between py-2">
-              <dt className="text-[#6B7487]">AI code-quality review</dt>
+              <dt className="text-[#667085]">AI code-quality review</dt>
               <dd className="font-mono font-semibold text-[#0E1525] tabular-nums">
                 {EVALUATION_WEIGHTS.aiCodeQuality}%
               </dd>
             </div>
             <div className="flex justify-between py-2">
-              <dt className="text-[#6B7487]">Follow-up interview (~5 min)</dt>
-              <dd className="font-mono font-semibold text-[#12A26B] tabular-nums">
+              <dt className="text-[#667085]">Follow-up interview (~5 min)</dt>
+              <dd className="font-mono font-semibold text-[#0D9468] tabular-nums">
                 {EVALUATION_WEIGHTS.followUpInterview}%
               </dd>
             </div>
             <div className="flex justify-between pt-2.5">
-              <dt className="text-[#6B7487]">Code execution isolation</dt>
+              <dt className="text-[#667085]">Code execution isolation</dt>
               <dd className="font-medium text-[#0E1525]">Docker container (planned)</dd>
             </div>
           </dl>

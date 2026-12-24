@@ -23,8 +23,8 @@ export function LoginPage({ onNavigate }: { onNavigate: (path: RoutePath) => voi
   };
 
   return (
-    <div className="mesh-soft-surface py-14 sm:py-20 px-5 sm:px-8 min-h-[75vh] flex items-center">
-      <div className="mx-auto w-full max-w-md glass-panel rounded-3xl p-7 sm:p-9 space-y-6">
+    <div className="sp-band-tint py-14 sm:py-20 px-5 sm:px-8 min-h-[78vh] flex items-center">
+      <div className="mx-auto w-full max-w-md border border-slate-200 bg-white shadow-[0_1px_2px_rgba(14,21,37,0.04),0_8px_24px_-16px_rgba(14,21,37,0.10)] rounded-xl p-7 sm:p-9 space-y-6">
         <div>
           <h1 className="font-display text-2xl font-bold text-[#0E1525]">Sign in to SkillProof</h1>
           <p className="mt-1.5 text-sm text-[#3A4458]">
@@ -98,7 +98,7 @@ export function LoginPage({ onNavigate }: { onNavigate: (path: RoutePath) => voi
               Create a student account
             </button>
           </p>
-          <p className="text-[#6B7487]">
+          <p className="text-[#667085]">
             Admin accounts are invitation-only and cannot be registered publicly.
           </p>
         </div>

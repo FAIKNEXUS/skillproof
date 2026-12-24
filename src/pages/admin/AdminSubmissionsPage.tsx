@@ -29,7 +29,7 @@ export function AdminSubmissionsPage() {
       <Card padded={false} className="overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <thead className="bg-[#FBFAF8] border-b border-[#E6E2DC] text-xs font-semibold text-[#6B7487]">
+            <thead className="bg-[#FBFAF8] border-b border-[#E6E2DC] text-xs font-semibold text-[#667085]">
               <tr>
                 <th className="px-5 py-3.5">Assessment</th>
                 <th className="px-5 py-3.5">Student</th>
@@ -52,7 +52,7 @@ export function AdminSubmissionsPage() {
                           ? 'positive'
                           : sub.status === 'human_review'
                             ? 'caution'
-                            : 'iris'
+                            : 'primary'
                       }
                     >
                       {SUBMISSION_STATUS_LABELS[sub.status]}
@@ -89,27 +89,27 @@ export function AdminSubmissionsPage() {
           <div className="space-y-4 text-sm">
             {selected.evaluation ? (
               <div className="grid grid-cols-3 gap-3 text-center">
-                <div className="rounded-2xl bg-[#EEEBFF]/65 border border-[#DCD5FF] p-3.5">
-                  <p className="text-xs text-[#4535D9]">Hidden Tests</p>
+                <div className="rounded-2xl bg-[#F1EFFD]/65 border border-[#DAD5FF] p-3.5">
+                  <p className="text-xs text-[#4A3AE6]">Hidden Tests</p>
                   <p className="mt-1 font-mono font-semibold text-[#0E1525] tabular-nums">
                     {selected.evaluation.hiddenTestsScore}/50
                   </p>
                 </div>
                 <div className="rounded-2xl bg-[#FBFAF8] border border-[#E6E2DC] p-3.5">
-                  <p className="text-xs text-[#6B7487]">AI Review</p>
+                  <p className="text-xs text-[#667085]">AI Review</p>
                   <p className="mt-1 font-mono font-semibold text-[#0E1525] tabular-nums">
                     {selected.evaluation.aiCodeQualityScore}/20
                   </p>
                 </div>
-                <div className="rounded-2xl bg-[#E6F6EE] border border-[#C6EBD8] p-3.5">
-                  <p className="text-xs text-[#0E7F53]">Interview</p>
+                <div className="rounded-2xl bg-[#ECFDF5] border border-[#BCEAD8] p-3.5">
+                  <p className="text-xs text-[#0A7A56]">Interview</p>
                   <p className="mt-1 font-mono font-semibold text-[#0E1525] tabular-nums">
                     {selected.evaluation.followUpInterviewScore}/30
                   </p>
                 </div>
               </div>
             ) : (
-              <p className="text-xs text-[#6B7487]">
+              <p className="text-xs text-[#667085]">
                 Automated evaluation summary is not available yet for this submission preview.
               </p>
             )}
@@ -124,7 +124,7 @@ export function AdminSubmissionsPage() {
             ) : null}
 
             {selected.reviewFlagReason ? (
-              <div className="rounded-2xl border border-[#F8E2A8] bg-[#FFF4DB] px-4 py-3 text-xs text-[#A46600]">
+              <div className="rounded-2xl border border-[#F6DF9C] bg-[#FFFBEB] px-4 py-3 text-xs text-[#9A5B06]">
                 <span className="font-semibold">Flagged for review: </span>
                 {selected.reviewFlagReason}
               </div>

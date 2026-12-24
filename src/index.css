@@ -1,63 +1,43 @@
 @import "tailwindcss";
 
 @theme {
-  /* Typography */
-  --font-display: "Instrument Sans Variable", "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 
-  /* VibeFather Core Neutrals & Accents */
-  --color-canvas: #FBFAF8;
-  --color-surface: #FFFFFF;
-  --color-mist: #F3F1EE;
-  --color-line: #E6E2DC;
-  --color-ink: #0E1525;
-  --color-ink-soft: #3A4458;
-  --color-muted: #6B7487;
-
-  --color-iris: #5B4BFF;
-  --color-iris-hover: #4A3BE8;
-  --color-iris-tint: #EEEBFF;
-
-  --color-positive: #12A26B;
-  --color-positive-tint: #E6F6EE;
-  --color-caution: #D98B06;
-  --color-caution-tint: #FFF4DB;
-  --color-negative: #E5484D;
-  --color-negative-tint: #FDECEC;
-
-  /* Gradient Palette */
-  --color-grad-cream: #FFF1E4;
-  --color-grad-apricot: #FF9E7A;
-  --color-grad-lilac: #B39DFF;
-  --color-grad-glacier: #8FD3FF;
-  --color-grad-butter: #FFE08A;
-  --color-grad-seafoam: #9EECD0;
-
-  /* Elevation */
-  --shadow-card: 0 1px 2px rgba(14, 21, 37, 0.04), 0 8px 24px -12px rgba(14, 21, 37, 0.08);
-  --shadow-glass: 0 12px 36px -14px rgba(14, 21, 37, 0.14), 0 2px 6px rgba(14, 21, 37, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.85);
-  --shadow-float: 0 24px 60px -22px rgba(14, 21, 37, 0.2), 0 4px 14px -4px rgba(14, 21, 37, 0.06);
-  --shadow-pill: 0 2px 8px -2px rgba(14, 21, 37, 0.14);
+  --color-sp-canvas: #FBFAF8;
+  --color-sp-surface: #FFFFFF;
+  --color-sp-soft: #F3F1EE;
+  --color-sp-border: #E6E2DC;
+  --color-sp-navy: #0E1525;
+  --color-sp-ink: #384152;
+  --color-sp-muted: #667085;
+  --color-sp-accent: #5B4BFF;
+  --color-sp-accent-deep: #4332E8;
+  --color-sp-accent-soft: #F1EFFD;
+  --color-sp-accent-border: #DAD4FF;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
+    color: var(--color-sp-navy);
+    background-color: var(--color-sp-canvas);
     scroll-behavior: smooth;
-    color: var(--color-ink);
-    background-color: var(--color-canvas);
     overflow-x: clip;
   }
 
   body {
-    background-color: var(--color-canvas);
-    color: var(--color-ink);
+    background-color: var(--color-sp-canvas);
+    color: var(--color-sp-navy);
     overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   h1, h2, h3, h4, .font-display {
     font-family: var(--font-display);
+    letter-spacing: -0.025em;
   }
 
   code, pre, textarea.code-input, .font-mono {
@@ -65,19 +45,183 @@
   }
 
   button, a, input, select, textarea {
-    outline-color: var(--color-iris);
+    outline-color: var(--color-sp-accent);
   }
+}
 
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-    *, *::before, *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-    }
+/* Original SkillProof visual system — pure CSS, zero WebGL or motion libs */
+.sp-header {
+  background-color: rgba(251, 250, 248, 0.86);
+  backdrop-filter: blur(14px) saturate(135%);
+  -webkit-backdrop-filter: blur(14px) saturate(135%);
+  border-bottom: 1px solid rgba(230, 226, 220, 0.9);
+}
+
+.sp-hero-backdrop {
+  position: relative;
+  background-color: #FBFAF8;
+  background-image:
+    radial-gradient(ellipse 46% 48% at 42% 40%, rgba(251, 250, 248, 0.72) 0%, transparent 72%),
+    radial-gradient(ellipse 56% 58% at 8% 8%, rgba(114, 96, 255, 0.25) 0%, transparent 62%),
+    radial-gradient(ellipse 62% 62% at 6% 96%, rgba(72, 218, 176, 0.38) 0%, rgba(56, 189, 214, 0.22) 38%, transparent 68%),
+    radial-gradient(ellipse 52% 52% at 28% 92%, rgba(72, 198, 224, 0.28) 0%, transparent 64%),
+    radial-gradient(ellipse 58% 60% at 94% 22%, rgba(255, 168, 128, 0.38) 0%, rgba(255, 208, 166, 0.22) 40%, transparent 68%),
+    radial-gradient(ellipse 54% 56% at 86% 86%, rgba(140, 118, 255, 0.30) 0%, rgba(255, 190, 152, 0.16) 44%, transparent 68%),
+    radial-gradient(ellipse 46% 44% at 62% 10%, rgba(164, 148, 255, 0.22) 0%, transparent 64%);
+}
+
+@media (max-width: 767px) {
+  .sp-hero-backdrop {
+    background-image:
+      radial-gradient(ellipse 72% 46% at 50% 24%, rgba(251, 250, 248, 0.76) 0%, transparent 74%),
+      radial-gradient(ellipse 78% 50% at 12% 4%, rgba(114, 96, 255, 0.20) 0%, transparent 64%),
+      radial-gradient(ellipse 80% 48% at 10% 98%, rgba(72, 218, 176, 0.30) 0%, rgba(56, 189, 214, 0.16) 40%, transparent 70%),
+      radial-gradient(ellipse 74% 46% at 92% 62%, rgba(255, 172, 134, 0.30) 0%, transparent 68%);
   }
+}
+
+.sp-hero-dots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(14, 21, 37, 0.09) 1px, transparent 1px);
+  background-size: 26px 26px;
+  mask-image: radial-gradient(ellipse 86% 80% at 52% 44%, #000 26%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 86% 80% at 52% 44%, #000 26%, transparent 100%);
+}
+
+.sp-showcase-glow {
+  position: absolute;
+  inset: -26px;
+  border-radius: 42px;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 18% 22%, rgba(112, 92, 255, 0.36) 0%, transparent 52%),
+    radial-gradient(circle at 86% 24%, rgba(255, 168, 128, 0.34) 0%, transparent 50%),
+    radial-gradient(circle at 26% 88%, rgba(64, 206, 182, 0.30) 0%, transparent 50%),
+    radial-gradient(circle at 82% 84%, rgba(92, 152, 255, 0.32) 0%, transparent 52%);
+  filter: blur(28px);
+}
+
+.sp-band-tint {
+  background-color: #FBFAF8;
+  background-image:
+    radial-gradient(ellipse 62% 95% at 8% 0%, rgba(91, 75, 255, 0.13) 0%, transparent 64%),
+    radial-gradient(ellipse 52% 85% at 94% 100%, rgba(69, 180, 214, 0.14) 0%, transparent 60%),
+    radial-gradient(ellipse 46% 62% at 62% 0%, rgba(255, 192, 158, 0.20) 0%, transparent 64%);
+}
+
+.sp-cta-surface {
+  position: relative;
+  overflow: hidden;
+  background-color: #0E1525;
+  background-image:
+    radial-gradient(ellipse 60% 90% at 92% 10%, rgba(91, 75, 255, 0.52) 0%, transparent 58%),
+    radial-gradient(ellipse 50% 80% at 6% 95%, rgba(69, 152, 255, 0.28) 0%, transparent 56%),
+    radial-gradient(ellipse 40% 60% at 52% 110%, rgba(168, 150, 255, 0.2) 0%, transparent 58%);
+}
+
+.sp-cta-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: radial-gradient(ellipse 75% 80% at 80% 35%, #000 10%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 80% at 80% 35%, #000 10%, transparent 100%);
+}
+
+.sp-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E6E2DC;
+  box-shadow: 0 1px 2px rgba(14, 21, 37, 0.04), 0 10px 28px -18px rgba(14, 21, 37, 0.11);
+}
+
+.sp-card-interactive {
+  background-color: #FFFFFF;
+  border: 1px solid #E6E2DC;
+  box-shadow: 0 1px 2px rgba(14, 21, 37, 0.04), 0 10px 28px -18px rgba(14, 21, 37, 0.11);
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sp-card-interactive:hover {
+  transform: translateY(-2px);
+  border-color: #D2CCC2;
+  box-shadow: 0 4px 10px rgba(14, 21, 37, 0.05), 0 20px 38px -20px rgba(14, 21, 37, 0.18);
+}
+
+.sp-preview-elevated {
+  background-color: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 0 0 1px rgba(14, 21, 37, 0.06),
+    0 2px 6px rgba(14, 21, 37, 0.04),
+    0 28px 60px -26px rgba(14, 21, 37, 0.28),
+    0 14px 32px -20px rgba(91, 75, 255, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.sp-float-card {
+  background-color: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 0 0 1px rgba(14, 21, 37, 0.06),
+    0 2px 8px rgba(14, 21, 37, 0.05),
+    0 22px 44px -20px rgba(14, 21, 37, 0.30),
+    0 8px 20px -12px rgba(91, 75, 255, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+/* Premium gradient pill button helpers */
+.sp-btn-gradient {
+  background: linear-gradient(135deg, #6E5DFF 0%, #5B4BFF 46%, #3D2EDB 100%);
+  box-shadow:
+    0 1px 1px rgba(255, 255, 255, 0.30) inset,
+    0 0 0 1px rgba(72, 56, 232, 0.22),
+    0 10px 24px -8px rgba(91, 75, 255, 0.68),
+    0 3px 8px -3px rgba(14, 21, 37, 0.24);
+}
+
+.sp-btn-gradient:hover {
+  background: linear-gradient(135deg, #7666FF 0%, #5242F5 46%, #3527CE 100%);
+  box-shadow:
+    0 1px 1px rgba(255, 255, 255, 0.34) inset,
+    0 0 0 1px rgba(72, 56, 232, 0.32),
+    0 14px 30px -10px rgba(91, 75, 255, 0.78),
+    0 6px 12px -4px rgba(14, 21, 37, 0.26);
+}
+
+.sp-btn-gradient:active {
+  box-shadow:
+    0 2px 4px rgba(14, 21, 37, 0.22) inset,
+    0 5px 14px -6px rgba(91, 75, 255, 0.58);
+}
+
+.sp-btn-dark {
+  background: linear-gradient(180deg, #172138 0%, #0E1525 100%);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.14) inset,
+    0 8px 20px -10px rgba(14, 21, 37, 0.52);
+}
+
+.sp-btn-dark:hover {
+  background: linear-gradient(180deg, #1F2C4A 0%, #121B30 100%);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.18) inset,
+    0 12px 24px -10px rgba(14, 21, 37, 0.58);
+}
+
+.sp-text-gradient {
+  background: linear-gradient(118deg, #5B4BFF 0%, #6D46F5 48%, #2482EA 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .tabular-nums {
@@ -88,38 +232,60 @@
   text-wrap: balance;
 }
 
-/* Signature frosted glass surface */
-.glass-panel {
-  background: rgba(255, 255, 255, 0.76);
-  backdrop-filter: blur(18px) saturate(140%);
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
-  border: 1px solid rgba(255, 255, 255, 0.85);
-  box-shadow: var(--shadow-glass);
+@keyframes sp-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.glass-nav {
-  background: rgba(251, 250, 248, 0.78);
-  backdrop-filter: blur(16px) saturate(135%);
-  -webkit-backdrop-filter: blur(16px) saturate(135%);
-  border-bottom: 1px solid rgba(230, 226, 220, 0.75);
+@keyframes sp-gentle-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
 }
 
-/* Pure CSS pastel mesh gradient fallback (WebGL unavailable or reduced motion) */
-.mesh-fallback {
-  background-color: #FFF1E4;
-  background-image:
-    radial-gradient(at 14% 18%, rgba(255, 158, 122, 0.68) 0px, transparent 52%),
-    radial-gradient(at 84% 16%, rgba(179, 157, 255, 0.66) 0px, transparent 54%),
-    radial-gradient(at 68% 72%, rgba(143, 211, 255, 0.68) 0px, transparent 55%),
-    radial-gradient(at 24% 82%, rgba(255, 224, 138, 0.62) 0px, transparent 52%),
-    radial-gradient(at 52% 48%, rgba(158, 236, 208, 0.56) 0px, transparent 58%);
+@keyframes sp-gentle-float-alt {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(5px);
+  }
 }
 
-.mesh-soft-surface {
-  background-color: #FBFAF8;
-  background-image:
-    radial-gradient(at 10% 20%, rgba(255, 241, 228, 0.9) 0px, transparent 48%),
-    radial-gradient(at 88% 12%, rgba(238, 235, 255, 0.9) 0px, transparent 50%),
-    radial-gradient(at 72% 88%, rgba(143, 211, 255, 0.24) 0px, transparent 50%),
-    radial-gradient(at 20% 85%, rgba(158, 236, 208, 0.25) 0px, transparent 52%);
+@media (prefers-reduced-motion: no-preference) {
+  .sp-animate-in {
+    animation: sp-fade-up 480ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .sp-animate-in-delay {
+    animation: sp-fade-up 580ms 90ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .sp-float-primary {
+    animation: sp-gentle-float 7.5s ease-in-out infinite;
+  }
+
+  .sp-float-secondary {
+    animation: sp-gentle-float-alt 8.5s ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

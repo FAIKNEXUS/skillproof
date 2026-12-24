@@ -175,7 +175,7 @@ export function StudentProfilePage({
           </Button>
           <Button
             size="sm"
-            variant={studentProfile.visibility.isPublic ? 'secondary' : 'iris'}
+            variant={studentProfile.visibility.isPublic ? 'secondary' : 'primary'}
             onClick={togglePublish}
           >
             {studentProfile.visibility.isPublic ? 'Unpublish Profile' : 'Publish Profile'}
@@ -188,13 +188,13 @@ export function StudentProfilePage({
       </DemoNotice>
 
       {savedNotice ? (
-        <div className="rounded-2xl border border-[#C6EBD8] bg-[#E6F6EE] px-4 py-3 text-xs font-medium text-[#0E7F53]">
+        <div className="rounded-2xl border border-[#BCEAD8] bg-[#ECFDF5] px-4 py-3 text-xs font-medium text-[#0A7A56]">
           {savedNotice}
         </div>
       ) : null}
 
       {formError ? (
-        <div className="rounded-2xl border border-[#F9CECF] bg-[#FDECEC] px-4 py-3 text-xs font-medium text-[#C23136]">
+        <div className="rounded-2xl border border-[#F8C9CB] bg-[#FEF2F2] px-4 py-3 text-xs font-medium text-[#BE2A30]">
           {formError}
         </div>
       ) : null}
@@ -212,7 +212,7 @@ export function StudentProfilePage({
                 <p className="font-display text-base font-semibold text-[#0E1525]">
                   {studentProfile.fullName}
                 </p>
-                <p className="text-xs text-[#6B7487]">
+                <p className="text-xs text-[#667085]">
                   Private email (never public):{' '}
                   <span className="font-mono">{studentProfile.email}</span>
                 </p>
@@ -280,7 +280,7 @@ export function StudentProfilePage({
                       onClick={() => toggleLanguage(lang)}
                       className={`px-3.5 py-1.5 rounded-full text-xs font-mono font-medium border transition-colors cursor-pointer ${
                         selected
-                          ? 'border-[#5B4BFF] bg-[#EEEBFF] text-[#5B4BFF]'
+                          ? 'border-[#5B4BFF] bg-[#F1EFFD] text-[#5B4BFF]'
                           : 'border-[#E6E2DC] bg-white text-[#3A4458] hover:bg-[#F3F1EE]'
                       }`}
                     >
@@ -312,7 +312,7 @@ export function StudentProfilePage({
                   <div className="space-y-1">
                     <p className="text-sm font-medium text-[#0E1525]">{proj.title}</p>
                     <p className="text-xs text-[#3A4458] leading-relaxed">{proj.description}</p>
-                    <p className="font-mono text-[11px] text-[#6B7487]">
+                    <p className="font-mono text-[11px] text-[#667085]">
                       {proj.techStack.join(' · ')}
                     </p>
                   </div>
@@ -320,7 +320,7 @@ export function StudentProfilePage({
                     type="button"
                     onClick={() => handleRemoveProject(proj.id)}
                     aria-label={`Remove project ${proj.title}`}
-                    className="p-2 rounded-full text-[#6B7487] hover:text-[#E5484D] hover:bg-[#FDECEC] cursor-pointer shrink-0 transition-colors"
+                    className="p-2 rounded-full text-[#667085] hover:text-[#D9383E] hover:bg-[#FEF2F2] cursor-pointer shrink-0 transition-colors"
                   >
                     <Trash2 className="h-4 w-4" />
                   </button>
@@ -370,7 +370,7 @@ export function StudentProfilePage({
               <h2 className="font-display text-base font-semibold text-[#0E1525]">
                 Assessment History
               </h2>
-              <p className="text-xs text-[#6B7487] mt-0.5">
+              <p className="text-xs text-[#667085] mt-0.5">
                 Private view of all attempts. Choose below which completed assessments appear on your public profile.
               </p>
             </div>
@@ -379,7 +379,7 @@ export function StudentProfilePage({
                 <div key={sub.id} className="py-3.5 flex items-center justify-between gap-3">
                   <div>
                     <p className="text-sm font-medium text-[#0E1525]">{sub.assessmentTitle}</p>
-                    <p className="text-xs text-[#6B7487] font-mono">
+                    <p className="text-xs text-[#667085] font-mono">
                       {sub.language} · Started {sub.startedAt}
                     </p>
                   </div>
@@ -443,7 +443,7 @@ export function StudentProfilePage({
                 Public Assessment Evidence
               </p>
               {completedSubmissions.length === 0 ? (
-                <p className="text-xs text-[#6B7487]">No completed assessments yet.</p>
+                <p className="text-xs text-[#667085]">No completed assessments yet.</p>
               ) : (
                 completedSubmissions.map((sub) => (
                   <label
@@ -465,7 +465,7 @@ export function StudentProfilePage({
 
           <Card className="space-y-2 bg-[#F3F1EE]/60">
             <p className="text-xs font-semibold text-[#0E1525]">Always Excluded from Public View</p>
-            <p className="text-xs text-[#6B7487] leading-relaxed">
+            <p className="text-xs text-[#667085] leading-relaxed">
               Private email address, submitted source code, hidden tests, internal AI evaluation logs, and follow-up interview answers cannot be made public.
             </p>
           </Card>

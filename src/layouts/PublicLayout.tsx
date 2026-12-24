@@ -28,20 +28,20 @@ export function PublicLayout({ currentPath, onNavigate, children }: PublicLayout
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FBFAF8] text-[#0E1525]">
-      <header className="sticky top-0 z-40 glass-nav">
+      <header className="sticky top-0 z-40 sp-header">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-8 px-5 sm:px-8 h-16">
           {/* Zone 1: Brand wordmark */}
           <button
             type="button"
             onClick={() => handleNav('/')}
-            className="font-display text-lg font-bold tracking-tight text-[#0E1525] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#5B4BFF]"
+            className="font-display text-xl font-bold tracking-[-0.03em] text-[#0E1525] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#5B4BFF]"
           >
             {APP_IDENTITY.name}
           </button>
 
           {/* Zone 2: Concise single-line navigation links */}
           <nav
-            className="hidden md:flex items-center gap-7 text-sm font-medium text-[#3A4458]"
+            className="hidden md:flex items-center gap-7 text-sm font-medium text-[#384152]"
             aria-label="Primary navigation"
           >
             {NAV_LINKS.map((link) => {
@@ -54,7 +54,7 @@ export function PublicLayout({ currentPath, onNavigate, children }: PublicLayout
                   className={`whitespace-nowrap shrink-0 transition-colors cursor-pointer py-1 border-b-2 ${
                     active
                       ? 'text-[#0E1525] border-[#5B4BFF]'
-                      : 'border-transparent hover:text-[#0E1525] hover:border-[#E6E2DC]'
+                      : 'border-transparent hover:text-[#0E1525] hover:border-[#D5CFC5]'
                   }`}
                 >
                   {link.label}
@@ -66,14 +66,14 @@ export function PublicLayout({ currentPath, onNavigate, children }: PublicLayout
           {/* Zone 3: Single primary pill action */}
           <div className="flex items-center gap-3 shrink-0">
             <div className="hidden md:block">
-              <Button size="sm" onClick={() => handleNav('/register')}>
+              <Button size="sm" variant="primary" onClick={() => handleNav('/register')}>
                 Get Started
               </Button>
             </div>
             <button
               type="button"
               onClick={() => setMobileOpen((v) => !v)}
-              className="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#E6E2DC] bg-white/80 text-[#0E1525] hover:bg-white cursor-pointer"
+              className="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#E6E2DC] bg-white text-[#0E1525] hover:bg-[#F3F1EE] cursor-pointer"
               aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={mobileOpen}
             >
@@ -84,24 +84,24 @@ export function PublicLayout({ currentPath, onNavigate, children }: PublicLayout
 
         {/* Mobile navigation drawer */}
         {mobileOpen ? (
-          <div className="md:hidden border-t border-[#E6E2DC] bg-[#FBFAF8]/95 backdrop-blur-md px-5 py-4">
+          <div className="md:hidden border-t border-[#E6E2DC] bg-[#FBFAF8] px-5 py-4">
             <nav className="flex flex-col gap-1" aria-label="Mobile navigation">
               {NAV_LINKS.map((link) => (
                 <button
                   key={link.path}
                   type="button"
                   onClick={() => handleNav(link.path)}
-                  className={`w-full text-left px-3.5 py-2.5 text-sm font-medium rounded-xl transition-colors cursor-pointer ${
+                  className={`w-full text-left px-4 py-2.5 text-sm font-medium rounded-xl transition-colors cursor-pointer ${
                     currentPath === link.path
-                      ? 'bg-[#EEEBFF] text-[#5B4BFF]'
-                      : 'text-[#3A4458] hover:bg-[#F3F1EE]'
+                      ? 'bg-[#F1EFFD] text-[#5B4BFF]'
+                      : 'text-[#384152] hover:bg-[#F3F1EE]'
                   }`}
                 >
                   {link.label}
                 </button>
               ))}
               <div className="pt-3 mt-2 border-t border-[#E6E2DC]">
-                <Button className="w-full" onClick={() => handleNav('/register')}>
+                <Button className="w-full" variant="primary" onClick={() => handleNav('/register')}>
                   Get Started
                 </Button>
               </div>
@@ -112,24 +112,24 @@ export function PublicLayout({ currentPath, onNavigate, children }: PublicLayout
 
       <main className="flex-1">{children}</main>
 
-      <footer className="border-t border-[#E6E2DC] bg-[#FBFAF8]">
+      <footer className="border-t border-[#E6E2DC] bg-white">
         <div className="mx-auto max-w-6xl px-5 sm:px-8 py-14">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-10">
             <div className="md:col-span-1 space-y-2.5">
-              <p className="font-display text-base font-bold text-[#0E1525]">
+              <p className="font-display text-lg font-bold tracking-[-0.025em] text-[#0E1525]">
                 {APP_IDENTITY.name}
               </p>
-              <p className="text-sm text-[#3A4458] leading-relaxed">
+              <p className="text-sm text-[#384152] leading-relaxed">
                 {APP_IDENTITY.tagline}
               </p>
-              <p className="text-xs text-[#6B7487] pt-1">
+              <p className="text-xs text-[#667085] pt-1">
                 Frontend foundation preview · FastAPI backend scaffold included.
               </p>
             </div>
 
             <div className="space-y-3">
               <p className="text-xs font-semibold text-[#0E1525]">Platform</p>
-              <ul className="space-y-2 text-sm text-[#3A4458]">
+              <ul className="space-y-2 text-sm text-[#384152]">
                 <li>
                   <button
                     type="button"
@@ -162,7 +162,7 @@ export function PublicLayout({ currentPath, onNavigate, children }: PublicLayout
 
             <div className="space-y-3">
               <p className="text-xs font-semibold text-[#0E1525]">Portals (Preview)</p>
-              <ul className="space-y-2 text-sm text-[#3A4458]">
+              <ul className="space-y-2 text-sm text-[#384152]">
                 <li>
                   <button
                     type="button"
@@ -195,7 +195,7 @@ export function PublicLayout({ currentPath, onNavigate, children }: PublicLayout
 
             <div className="space-y-3">
               <p className="text-xs font-semibold text-[#0E1525]">Student Access</p>
-              <ul className="space-y-2 text-sm text-[#3A4458]">
+              <ul className="space-y-2 text-sm text-[#384152]">
                 <li>
                   <button
                     type="button"
@@ -227,20 +227,9 @@ export function PublicLayout({ currentPath, onNavigate, children }: PublicLayout
             </div>
           </div>
 
-          <div className="mt-10 pt-6 border-t border-[#E6E2DC] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[#6B7487]">
+          <div className="mt-10 pt-6 border-t border-[#E6E2DC] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[#667085]">
             <p>© {new Date().getFullYear()} SkillProof. All rights reserved.</p>
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-              <span>Admin access is invitation-only and enforced server-side.</span>
-              <span aria-hidden="true" className="hidden sm:inline text-[#D5CFC6]">·</span>
-              <a
-                href="https://vibefather.ai/t/webgl-gradient-saas-landing-page"
-                target="_blank"
-                rel="noreferrer"
-                className="text-[#3A4458] hover:text-[#5B4BFF] transition-colors underline underline-offset-2"
-              >
-                Template by VibeFather
-              </a>
-            </div>
+            <span>Admin access is invitation-only and enforced server-side.</span>
           </div>
         </div>
       </footer>

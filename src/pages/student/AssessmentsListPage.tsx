@@ -66,10 +66,10 @@ export function AssessmentsListPage({ onNavigate }: AssessmentsListPageProps) {
       </DemoNotice>
 
       {/* Filter toolbar */}
-      <div className="rounded-2xl border border-[#E6E2DC] bg-white p-4 flex flex-col lg:flex-row gap-3 lg:items-center lg:justify-between shadow-[0_1px_2px_rgba(14,21,37,0.03)]">
+      <div className="rounded-2xl border border-[#E6E2DC] bg-white p-4 flex flex-col lg:flex-row gap-3 lg:items-center lg:justify-between shadow-[0_1px_2px_rgba(14,21,37,0.04),0_8px_24px_-16px_rgba(14,21,37,0.10)]">
         <div className="relative flex-1 min-w-0">
           <Search
-            className="h-4 w-4 text-[#6B7487] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+            className="h-4 w-4 text-[#667085] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
             aria-hidden="true"
           />
           <input
@@ -78,7 +78,7 @@ export function AssessmentsListPage({ onNavigate }: AssessmentsListPageProps) {
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search assessments or skills..."
             aria-label="Search assessments"
-            className="w-full rounded-full border border-[#E6E2DC] bg-[#FBFAF8] pl-10 pr-4 py-2 text-sm text-[#0E1525] placeholder:text-[#6B7487] focus-visible:outline-2 focus-visible:outline-[#5B4BFF]"
+            className="w-full rounded-full border border-[#E6E2DC] bg-[#FBFAF8] pl-10 pr-4 py-2 text-sm text-[#0E1525] placeholder:text-[#667085] focus-visible:outline-2 focus-visible:outline-[#5B4BFF]"
           />
         </div>
 
@@ -98,7 +98,7 @@ export function AssessmentsListPage({ onNavigate }: AssessmentsListPageProps) {
                 className={`px-3.5 py-1.5 text-xs font-medium rounded-full transition-all cursor-pointer whitespace-nowrap ${
                   typeFilter === val
                     ? 'bg-white text-[#0E1525] shadow-[0_1px_3px_rgba(14,21,37,0.08)]'
-                    : 'text-[#6B7487] hover:text-[#0E1525]'
+                    : 'text-[#667085] hover:text-[#0E1525]'
                 }`}
               >
                 {label}

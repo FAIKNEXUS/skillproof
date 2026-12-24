@@ -27,12 +27,12 @@ export function PublicProfileView({
   return (
     <div className="space-y-6">
       {isPreviewBanner ? (
-        <div className="rounded-2xl border border-[#E6E2DC] bg-white px-5 py-3.5 text-xs text-[#6B7487] flex flex-wrap items-center justify-between gap-2 shadow-[0_1px_2px_rgba(14,21,37,0.03)]">
+        <div className="rounded-2xl border border-[#E6E2DC] bg-white px-5 py-3.5 text-xs text-[#667085] flex flex-wrap items-center justify-between gap-2">
           <span className="inline-flex items-center gap-2 font-medium text-[#0E1525]">
             {visibility.isPublic ? (
-              <ShieldCheck className="h-4 w-4 text-[#12A26B]" aria-hidden="true" />
+              <ShieldCheck className="h-4 w-4 text-[#0D9468]" aria-hidden="true" />
             ) : (
-              <Lock className="h-4 w-4 text-[#6B7487]" aria-hidden="true" />
+              <Lock className="h-4 w-4 text-[#667085]" aria-hidden="true" />
             )}
             {visibility.isPublic
               ? 'Published view preview — showing only approved public fields.'
@@ -42,13 +42,13 @@ export function PublicProfileView({
         </div>
       ) : null}
 
-      <div className="rounded-3xl border border-[#E6E2DC] mesh-soft-surface p-6 sm:p-8 shadow-[0_1px_2px_rgba(14,21,37,0.03),0_16px_40px_-24px_rgba(14,21,37,0.14)]">
+      <div className="rounded-2xl border border-[#E6E2DC] sp-band-tint p-6 sm:p-8 shadow-[0_1px_2px_rgba(14,21,37,0.03),0_14px_34px_-22px_rgba(14,21,37,0.14)]">
         <div className="flex flex-col sm:flex-row sm:items-center gap-6">
           {visibility.showPhoto ? (
             <ImageWithFallback
               src={profile.avatarUrl}
               alt={profile.fullName}
-              className="h-20 w-20 rounded-full object-cover border-2 border-white shadow-[0_6px_18px_-8px_rgba(14,21,37,0.22)] shrink-0"
+              className="h-20 w-20 rounded-full object-cover border-2 border-white shrink-0"
             />
           ) : null}
 
@@ -110,7 +110,7 @@ export function PublicProfileView({
           <div className="mt-6 pt-6 border-t border-[#E6E2DC]/80 grid grid-cols-1 md:grid-cols-2 gap-6">
             {visibility.showLanguages ? (
               <div>
-                <h2 className="text-xs font-semibold text-[#6B7487]">Programming Languages</h2>
+                <h2 className="text-xs font-semibold text-[#667085]">Programming Languages</h2>
                 <p className="mt-2 font-mono text-xs font-medium text-[#0E1525]">
                   {profile.programmingLanguages.join(' · ')}
                 </p>
@@ -118,7 +118,7 @@ export function PublicProfileView({
             ) : null}
             {visibility.showSkills ? (
               <div>
-                <h2 className="text-xs font-semibold text-[#6B7487]">Selected Skills</h2>
+                <h2 className="text-xs font-semibold text-[#667085]">Selected Skills</h2>
                 <p className="mt-2 text-sm font-medium text-[#0E1525]">
                   {profile.skills.join(' · ')}
                 </p>
@@ -129,18 +129,18 @@ export function PublicProfileView({
       </div>
 
       {/* Assessment Evidence */}
-      <section className="rounded-2xl border border-[#E6E2DC] bg-white p-6 sm:p-8 space-y-5 shadow-[0_1px_2px_rgba(14,21,37,0.03),0_10px_28px_-18px_rgba(14,21,37,0.1)]">
+      <section className="rounded-2xl border border-[#E6E2DC] bg-white p-6 sm:p-8 space-y-5">
         <div>
           <h2 className="font-display text-lg font-semibold text-[#0E1525]">
             SkillProof Assessment Evidence
           </h2>
-          <p className="mt-1 text-xs text-[#6B7487]">
+          <p className="mt-1 text-xs text-[#667085]">
             Each record confirms completion of a specific SkillProof assessment (demonstration preview). It does not represent a universal professional certification.
           </p>
         </div>
 
         {visibleEvidence.length === 0 ? (
-          <p className="text-sm text-[#6B7487] py-4 border-t border-[#F3F1EE]">
+          <p className="text-sm text-[#667085] py-4 border-t border-[#F3F1EE]">
             No completed assessments have been selected for public display yet.
           </p>
         ) : (
@@ -149,7 +149,7 @@ export function PublicProfileView({
               <div key={item.id} className="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
                   <h3 className="text-base font-medium text-[#0E1525]">{item.assessmentTitle}</h3>
-                  <p className="mt-0.5 text-xs text-[#6B7487] font-mono">
+                  <p className="mt-0.5 text-xs text-[#667085] font-mono">
                     {item.language} · Submitted {item.submittedAt ?? item.startedAt}
                   </p>
                 </div>
@@ -158,7 +158,7 @@ export function PublicProfileView({
                     <p className="font-mono text-sm font-semibold text-[#0E1525] tabular-nums">
                       {item.evaluation.totalScore} / 100
                     </p>
-                    <p className="text-xs text-[#6B7487] tabular-nums font-mono">
+                    <p className="text-xs text-[#667085] tabular-nums font-mono">
                       Tests {item.evaluation.hiddenTestsScore}/50 · Review {item.evaluation.aiCodeQualityScore}/20 · Interview {item.evaluation.followUpInterviewScore}/30
                     </p>
                   </div>
@@ -171,7 +171,7 @@ export function PublicProfileView({
 
       {/* Projects */}
       {visibility.showProjects && profile.projects.length > 0 ? (
-        <section className="rounded-2xl border border-[#E6E2DC] bg-white p-6 sm:p-8 space-y-5 shadow-[0_1px_2px_rgba(14,21,37,0.03),0_10px_28px_-18px_rgba(14,21,37,0.1)]">
+        <section className="rounded-2xl border border-[#E6E2DC] bg-white p-6 sm:p-8 space-y-5">
           <h2 className="font-display text-lg font-semibold text-[#0E1525]">Selected Projects</h2>
           <div className="divide-y divide-[#F3F1EE] border-t border-[#F3F1EE]">
             {profile.projects.map((proj) => (
@@ -191,7 +191,7 @@ export function PublicProfileView({
                   ) : null}
                 </div>
                 <p className="text-sm text-[#3A4458] leading-relaxed">{proj.description}</p>
-                <p className="font-mono text-xs text-[#6B7487]">{proj.techStack.join(' · ')}</p>
+                <p className="font-mono text-xs text-[#667085]">{proj.techStack.join(' · ')}</p>
               </div>
             ))}
           </div>

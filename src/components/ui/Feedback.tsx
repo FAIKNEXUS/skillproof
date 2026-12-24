@@ -12,7 +12,7 @@ export function DemoNotice({
   return (
     <div
       className={cn(
-        'flex items-start gap-2.5 rounded-2xl border border-[#DCD5FF] bg-[#EEEBFF]/65 px-4 py-3 text-xs leading-relaxed text-[#3A4458]',
+        'flex items-start gap-2.5 rounded-xl border border-[#DAD5FF] bg-[#F1EFFD]/70 px-4 py-3 text-xs leading-relaxed text-[#3A4458]',
         className
       )}
     >
@@ -32,9 +32,9 @@ export function EmptyState({
   action?: ReactNode;
 }) {
   return (
-    <div className="flex flex-col items-center justify-center text-center py-12 px-6 border border-dashed border-[#D8D3CA] rounded-2xl bg-[#F3F1EE]/50">
+    <div className="flex flex-col items-center justify-center text-center py-12 px-6 border border-dashed border-[#D5CFC5] rounded-2xl bg-[#F3F1EE]/60">
       <h3 className="font-display text-base font-semibold text-[#0E1525]">{title}</h3>
-      <p className="mt-1.5 text-sm text-[#6B7487] max-w-md">{description}</p>
+      <p className="mt-1.5 text-sm text-[#667085] max-w-md">{description}</p>
       {action ? <div className="mt-5">{action}</div> : null}
     </div>
   );

@@ -35,7 +35,7 @@ export function AdminReviewsPage() {
       </DemoNotice>
 
       {notice ? (
-        <div className="rounded-2xl border border-[#C6EBD8] bg-[#E6F6EE] px-4 py-3 text-xs font-medium text-[#0E7F53]">
+        <div className="rounded-2xl border border-[#BCEAD8] bg-[#ECFDF5] px-4 py-3 text-xs font-medium text-[#0A7A56]">
           {notice}
         </div>
       ) : null}
@@ -45,7 +45,7 @@ export function AdminReviewsPage() {
           <Card key={item.id} className="space-y-3">
             <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
               <div className="space-y-1.5">
-                <p className="text-xs text-[#6B7487] font-mono">
+                <p className="text-xs text-[#667085] font-mono">
                   {item.studentName} · {item.language} · Flagged {item.flaggedAt}
                 </p>
                 <h2 className="font-display text-base font-semibold text-[#0E1525]">
@@ -59,7 +59,7 @@ export function AdminReviewsPage() {
                 </span>
                 <Button
                   size="sm"
-                  variant={item.decision === 'pending' ? 'iris' : 'outline'}
+                  variant={item.decision === 'pending' ? 'primary' : 'outline'}
                   onClick={() => setActiveItem(item)}
                 >
                   {item.decision === 'pending' ? 'Review Decision' : 'Update Decision'}

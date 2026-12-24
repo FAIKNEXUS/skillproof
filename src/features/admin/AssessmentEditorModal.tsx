@@ -154,7 +154,7 @@ export function AssessmentEditorModal({
     >
       <form onSubmit={handleSubmit} className="space-y-4">
         {error ? (
-          <p className="rounded-xl border border-[#F9CECF] bg-[#FDECEC] px-3.5 py-2.5 text-xs text-[#C23136]">
+          <p className="rounded-xl border border-[#F8C9CB] bg-[#FEF2F2] px-3.5 py-2.5 text-xs text-[#BE2A30]">
             {error}
           </p>
         ) : null}
@@ -216,7 +216,7 @@ export function AssessmentEditorModal({
                 onClick={() => toggleLang(lang)}
                 className={`px-3.5 py-1.5 rounded-full text-xs font-mono font-medium border cursor-pointer transition-colors ${
                   languages.includes(lang)
-                    ? 'border-[#5B4BFF] bg-[#EEEBFF] text-[#5B4BFF]'
+                    ? 'border-[#5B4BFF] bg-[#F1EFFD] text-[#5B4BFF]'
                     : 'border-[#E6E2DC] bg-white text-[#3A4458]'
                 }`}
               >

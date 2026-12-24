@@ -21,7 +21,7 @@ export function PublicProfilePreviewPage({ onNavigate }: { onNavigate: (path: Ro
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             Back to Profile Settings
           </button>
-          <span className="text-xs text-[#6B7487] font-mono">
+          <span className="text-xs text-[#667085] font-mono">
             Preview path: /profiles/{studentProfile.publicSlug}
           </span>
         </div>

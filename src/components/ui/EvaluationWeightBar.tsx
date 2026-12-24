@@ -33,7 +33,7 @@ export function EvaluationWeightBar({
       label: 'Follow-Up Interview',
       weight: EVALUATION_WEIGHTS.followUpInterview,
       score: followUpInterviewScore,
-      barClass: 'bg-[#12A26B]',
+      barClass: 'bg-[#0D9468]',
       detail: 'Short ~5-minute text interview generated directly from submitted code.',
     },
   ];
@@ -57,19 +57,19 @@ export function EvaluationWeightBar({
         })}
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-5 pt-1">
         {segments.map((seg) => (
           <div key={seg.label} className="space-y-1">
             <div className="flex items-center justify-between gap-2 text-sm">
               <span className="flex items-center gap-2 font-medium text-[#0E1525]">
-                <span className={`inline-block h-2.5 w-2.5 rounded-full ${seg.barClass}`} aria-hidden="true" />
+                <span className={`inline-block h-2.5 w-2.5 rounded-sm ${seg.barClass}`} aria-hidden="true" />
                 {seg.label}
               </span>
-              <span className="font-mono text-xs font-medium text-[#3A4458] tabular-nums shrink-0">
+              <span className="font-mono text-xs font-semibold text-[#3A4458] tabular-nums shrink-0">
                 {isBreakdown ? `${seg.score}/${seg.weight}` : `${seg.weight}%`}
               </span>
             </div>
-            <p className="text-xs leading-relaxed text-[#6B7487]">{seg.detail}</p>
+            <p className="text-xs leading-relaxed text-[#667085]">{seg.detail}</p>
           </div>
         ))}
       </div>

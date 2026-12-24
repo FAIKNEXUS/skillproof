@@ -26,17 +26,29 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: 'npm'
 
       - name: Install dependencies
-        run: |
-          if [ -f package-lock.json ]; then
-            npm ci
-          else
-            npm install
-          fi
+        run: npm ci
+
+      - name: Type-check
+        run: npm run lint
 
       - name: Build production bundle
         run: npm run build
+
+      - name: Verify production dist output
+        run: |
+          test -f dist/index.html
+          test -f dist/favicon.svg
+          if grep -q "/src/main.tsx" dist/index.html; then
+            echo "ERROR: dist/index.html still references /src/main.tsx"
+            exit 1
+          fi
+          if ! grep -q "/skillproof/assets/" dist/index.html; then
+            echo "ERROR: dist/index.html is missing /skillproof/assets/ references"
+            exit 1
+          fi
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5

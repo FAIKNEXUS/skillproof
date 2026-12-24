@@ -24,20 +24,20 @@ export function AdminOverviewPage({ onNavigate }: { onNavigate: (path: RoutePath
     { label: 'Registered Students', value: adminStudents.length, accent: 'text-[#0E1525]' },
     { label: 'Available Assessments', value: publishedCount, accent: 'text-[#0E1525]' },
     { label: 'Active Submissions', value: activeSubs, accent: 'text-[#5B4BFF]' },
-    { label: 'Completed Assessments', value: completedCount, accent: 'text-[#12A26B]' },
-    { label: 'Pending Human Reviews', value: pendingReviews, accent: 'text-[#D98B06]' },
+    { label: 'Completed Assessments', value: completedCount, accent: 'text-[#0D9468]' },
+    { label: 'Pending Human Reviews', value: pendingReviews, accent: 'text-[#B4690E]' },
   ];
 
   return (
     <div className="space-y-6">
-      <div className="rounded-3xl border border-[#E6E2DC] mesh-soft-surface p-6 sm:p-8">
-        <StatusChip tone="neutral" className="bg-white/80 mb-3">
+      <div className="rounded-2xl border border-[#E6E2DC] sp-band-tint p-6 sm:p-8 shadow-[0_1px_2px_rgba(14,21,37,0.03),0_16px_38px_-22px_rgba(14,21,37,0.14)]">
+        <p className="text-xs font-semibold text-[#5B4BFF] mb-2">
           Admin Console · Preview
-        </StatusChip>
-        <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#0E1525]">
+        </p>
+        <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-[#0E1525]">
           Admin Overview
         </h1>
-        <p className="mt-1.5 text-sm text-[#3A4458]">
+        <p className="mt-1.5 text-sm text-[#384152]">
           Manage assessments, review submissions, and handle disputed or low-confidence evaluations.
         </p>
       </div>
@@ -49,7 +49,7 @@ export function AdminOverviewPage({ onNavigate }: { onNavigate: (path: RoutePath
       <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
         {stats.map((s) => (
           <Card key={s.label} className="p-5">
-            <p className="text-xs text-[#6B7487]">{s.label}</p>
+            <p className="text-xs text-[#667085]">{s.label}</p>
             <p className={`mt-2 font-display text-3xl font-bold tabular-nums ${s.accent}`}>
               {s.value}
             </p>
@@ -83,7 +83,7 @@ export function AdminOverviewPage({ onNavigate }: { onNavigate: (path: RoutePath
                   <p className="text-sm font-medium text-[#0E1525] truncate">
                     {item.assessmentTitle}
                   </p>
-                  <p className="text-xs text-[#6B7487] font-mono">
+                  <p className="text-xs text-[#667085] font-mono">
                     {item.studentName} · {item.language} · {item.flaggedAt}
                   </p>
                 </div>
@@ -102,7 +102,7 @@ export function AdminOverviewPage({ onNavigate }: { onNavigate: (path: RoutePath
 
         <Card className="lg:col-span-5 space-y-4">
           <h2 className="font-display text-base font-semibold text-[#0E1525]">Evaluation Policy</h2>
-          <p className="text-xs text-[#6B7487] leading-relaxed">
+          <p className="text-xs text-[#667085] leading-relaxed">
             Fixed platform weights across all published assessments. Any score adjustments require documented admin review rationale.
           </p>
           <div className="pt-1 space-y-2 text-sm text-[#3A4458] tabular-nums">
@@ -116,7 +116,7 @@ export function AdminOverviewPage({ onNavigate }: { onNavigate: (path: RoutePath
             </div>
             <div className="flex justify-between py-2">
               <span>Follow-up interview (~5 min)</span>
-              <span className="font-mono font-semibold text-[#12A26B]">30%</span>
+              <span className="font-mono font-semibold text-[#0D9468]">30%</span>
             </div>
           </div>
           <div className="pt-1">

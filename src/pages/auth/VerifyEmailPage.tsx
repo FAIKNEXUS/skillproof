@@ -8,9 +8,9 @@ export function VerifyEmailPage({ onNavigate }: { onNavigate: (path: RoutePath) 
   const { pendingEmailVerification } = useDemoState();
 
   return (
-    <div className="mesh-soft-surface py-14 sm:py-20 px-5 sm:px-8 min-h-[75vh] flex items-center">
-      <div className="mx-auto w-full max-w-md glass-panel rounded-3xl p-7 sm:p-9 space-y-5 text-center">
-        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EEEBFF] text-[#5B4BFF]">
+    <div className="sp-band-tint py-14 sm:py-20 px-5 sm:px-8 min-h-[78vh] flex items-center">
+      <div className="mx-auto w-full max-w-md border border-slate-200 bg-white shadow-[0_1px_2px_rgba(14,21,37,0.04),0_8px_24px_-16px_rgba(14,21,37,0.10)] rounded-xl p-7 sm:p-9 space-y-5 text-center">
+        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F1EFFD] text-[#5B4BFF]">
           <MailCheck className="h-6 w-6" aria-hidden="true" />
         </div>
         <div>

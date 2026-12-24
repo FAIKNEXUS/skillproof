@@ -19,8 +19,8 @@ export function Input({ label, id, error, hint, className, ...props }: InputProp
       <input
         id={id}
         className={cn(
-          'w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-[#0E1525] placeholder:text-[#6B7487]/70 transition-colors focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-[#5B4BFF] disabled:bg-[#F3F1EE] disabled:text-[#6B7487]',
-          error ? 'border-[#E5484D]' : 'border-[#E6E2DC] hover:border-[#CFC9BF]',
+          'w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-[#0E1525] placeholder:text-[#667085]/75 transition-all focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-[#5B4BFF] disabled:bg-[#F3F1EE] disabled:text-[#667085]',
+          error ? 'border-[#D9383E]' : 'border-[#E6E2DC] hover:border-[#CFC8BD]',
           className
         )}
         aria-invalid={Boolean(error)}
@@ -28,11 +28,11 @@ export function Input({ label, id, error, hint, className, ...props }: InputProp
         {...props}
       />
       {error ? (
-        <p id={`${id}-error`} className="text-xs text-[#C23136]">
+        <p id={`${id}-error`} className="text-xs text-[#BE2A30]">
           {error}
         </p>
       ) : hint ? (
-        <p id={`${id}-hint`} className="text-xs text-[#6B7487]">
+        <p id={`${id}-hint`} className="text-xs text-[#667085]">
           {hint}
         </p>
       ) : null}
@@ -51,8 +51,8 @@ export function Textarea({ label, id, error, hint, className, ...props }: Textar
       <textarea
         id={id}
         className={cn(
-          'w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-[#0E1525] placeholder:text-[#6B7487]/70 transition-colors focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-[#5B4BFF]',
-          error ? 'border-[#E5484D]' : 'border-[#E6E2DC] hover:border-[#CFC9BF]',
+          'w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-[#0E1525] placeholder:text-[#667085]/75 transition-all focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-[#5B4BFF]',
+          error ? 'border-[#D9383E]' : 'border-[#E6E2DC] hover:border-[#CFC8BD]',
           className
         )}
         aria-invalid={Boolean(error)}
@@ -60,11 +60,11 @@ export function Textarea({ label, id, error, hint, className, ...props }: Textar
         {...props}
       />
       {error ? (
-        <p id={`${id}-error`} className="text-xs text-[#C23136]">
+        <p id={`${id}-error`} className="text-xs text-[#BE2A30]">
           {error}
         </p>
       ) : hint ? (
-        <p id={`${id}-hint`} className="text-xs text-[#6B7487]">
+        <p id={`${id}-hint`} className="text-xs text-[#667085]">
           {hint}
         </p>
       ) : null}
@@ -91,8 +91,8 @@ export function Select({ label, id, error, hint, options, className, ...props }:
       <select
         id={id}
         className={cn(
-          'w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-[#0E1525] transition-colors focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-[#5B4BFF]',
-          error ? 'border-[#E5484D]' : 'border-[#E6E2DC] hover:border-[#CFC9BF]',
+          'w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-[#0E1525] transition-all focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-[#5B4BFF]',
+          error ? 'border-[#D9383E]' : 'border-[#E6E2DC] hover:border-[#CFC8BD]',
           className
         )}
         aria-invalid={Boolean(error)}
@@ -105,9 +105,9 @@ export function Select({ label, id, error, hint, options, className, ...props }:
         ))}
       </select>
       {error ? (
-        <p className="text-xs text-[#C23136]">{error}</p>
+        <p className="text-xs text-[#BE2A30]">{error}</p>
       ) : hint ? (
-        <p className="text-xs text-[#6B7487]">{hint}</p>
+        <p className="text-xs text-[#667085]">{hint}</p>
       ) : null}
     </div>
   );

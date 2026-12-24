@@ -44,7 +44,7 @@ export function CodingWorkspacePage({ assessmentId, onNavigate }: CodingWorkspac
   if (!assessment) {
     return (
       <div className="rounded-2xl border border-[#E6E2DC] bg-white p-8">
-        <p className="text-sm text-[#6B7487]">Select an assessment to open the coding workspace.</p>
+        <p className="text-sm text-[#667085]">Select an assessment to open the coding workspace.</p>
         <Button className="mt-4" onClick={() => onNavigate('/student/assessments')}>
           Browse Assessments
         </Button>
@@ -105,9 +105,9 @@ export function CodingWorkspacePage({ assessmentId, onNavigate }: CodingWorkspac
   return (
     <div className="space-y-4">
       {/* Clean IDE Toolbar — crisp white surface, zero blur behind editor */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 rounded-2xl border border-[#E6E2DC] bg-white px-4 py-3 shadow-[0_1px_2px_rgba(14,21,37,0.03)]">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 rounded-2xl border border-[#E6E2DC] bg-white px-4 py-3 shadow-[0_1px_2px_rgba(14,21,37,0.04),0_8px_24px_-16px_rgba(14,21,37,0.10)]">
         <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-2 text-xs text-[#6B7487]">
+          <div className="flex flex-wrap items-center gap-2 text-xs text-[#667085]">
             <button
               type="button"
               onClick={() => onNavigate('/student/assessment', { assessmentId: assessment.id })}
@@ -127,7 +127,7 @@ export function CodingWorkspacePage({ assessmentId, onNavigate }: CodingWorkspac
         </div>
 
         <div className="flex flex-wrap items-center gap-2 shrink-0">
-          <StatusChip tone={output ? 'iris' : 'neutral'} className="hidden sm:inline-flex">
+          <StatusChip tone={output ? 'primary' : 'neutral'} className="hidden sm:inline-flex">
             {submissionStatus}
           </StatusChip>
           <select
@@ -150,7 +150,7 @@ export function CodingWorkspacePage({ assessmentId, onNavigate }: CodingWorkspac
             <Play className="h-3.5 w-3.5" aria-hidden="true" />
             {isRunning ? 'Previewing...' : 'Run Sample'}
           </Button>
-          <Button size="sm" variant="iris" onClick={handleSubmit}>
+          <Button size="sm" variant="accent" onClick={handleSubmit}>
             <Send className="h-3.5 w-3.5" aria-hidden="true" />
             Submit
           </Button>
@@ -158,7 +158,7 @@ export function CodingWorkspacePage({ assessmentId, onNavigate }: CodingWorkspac
       </div>
 
       {/* Compact evaluation progress strip (preserves 50/20/30 weights) */}
-      <div className="rounded-2xl border border-[#E6E2DC] bg-white px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-[#6B7487]">
+      <div className="rounded-2xl border border-[#E6E2DC] bg-white px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-[#667085]">
         <span className="font-medium text-[#0E1525]">Evaluation progress pipeline</span>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono tabular-nums">
           <span className="text-[#3A4458]">1. Hidden tests (50%)</span>
@@ -198,7 +198,7 @@ export function CodingWorkspacePage({ assessmentId, onNavigate }: CodingWorkspac
                 className="rounded-xl bg-[#FBFAF8] border border-[#E6E2DC] p-3 text-xs space-y-1"
               >
                 <p className="font-medium text-[#0E1525]">{t.name}</p>
-                <p className="font-mono text-[#6B7487] break-words">Input: {t.input}</p>
+                <p className="font-mono text-[#667085] break-words">Input: {t.input}</p>
                 <p className="font-mono text-[#0E1525] break-words">Expected: {t.expectedOutput}</p>
               </div>
             ))}
@@ -206,8 +206,8 @@ export function CodingWorkspacePage({ assessmentId, onNavigate }: CodingWorkspac
         </section>
 
         <div className="xl:col-span-7 flex flex-col gap-4">
-          <div className="rounded-2xl border border-[#E6E2DC] bg-white overflow-hidden flex flex-col flex-1 shadow-[0_1px_2px_rgba(14,21,37,0.03)]">
-            <div className="flex items-center justify-between px-4 py-2.5 border-b border-[#E6E2DC] bg-[#F3F1EE]/70 text-xs text-[#6B7487]">
+          <div className="rounded-2xl border border-[#E6E2DC] bg-white overflow-hidden flex flex-col flex-1 shadow-[0_1px_2px_rgba(14,21,37,0.04),0_8px_24px_-16px_rgba(14,21,37,0.10)]">
+            <div className="flex items-center justify-between px-4 py-2.5 border-b border-[#E6E2DC] bg-[#F3F1EE]/70 text-xs text-[#667085]">
               <span className="font-mono font-medium text-[#0E1525]">
                 solution.{extension}
               </span>
@@ -216,7 +216,7 @@ export function CodingWorkspacePage({ assessmentId, onNavigate }: CodingWorkspac
 
             <div className="flex flex-1 min-h-[380px] bg-white">
               <div
-                className="select-none border-r border-[#F3F1EE] bg-[#FBFAF8] px-3 py-3 text-right font-mono text-xs leading-6 text-[#6B7487]/70 tabular-nums"
+                className="select-none border-r border-[#F3F1EE] bg-[#FBFAF8] px-3 py-3 text-right font-mono text-xs leading-6 text-[#667085]/70 tabular-nums"
                 aria-hidden="true"
               >
                 {Array.from({ length: Math.max(lineCount, 14) }).map((_, i) => (
@@ -238,7 +238,7 @@ export function CodingWorkspacePage({ assessmentId, onNavigate }: CodingWorkspac
               <h2 className="font-display text-xs font-semibold text-[#0E1525]">
                 Sample Test Output Panel (Demo Preview)
               </h2>
-              <span className="text-xs text-[#6B7487]">
+              <span className="text-xs text-[#667085]">
                 Hidden tests run server-side only
               </span>
             </div>
@@ -254,10 +254,10 @@ export function CodingWorkspacePage({ assessmentId, onNavigate }: CodingWorkspac
                     </div>
                   ))}
                 </div>
-                <p className="text-xs text-[#6B7487]">{output.note}</p>
+                <p className="text-xs text-[#667085]">{output.note}</p>
               </div>
             ) : (
-              <p className="text-xs text-[#6B7487] py-1.5">
+              <p className="text-xs text-[#667085] py-1.5">
                 Click <span className="font-medium text-[#0E1525]">Run Sample</span> to inspect queued sample test expectations, or <span className="font-medium text-[#0E1525]">Submit</span> to preview the submission confirmation workflow.
               </p>
             )}

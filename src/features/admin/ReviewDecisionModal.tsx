@@ -75,7 +75,7 @@ export function ReviewDecisionModal({
           onChange={(e) => setNote(e.target.value)}
         />
 
-        <p className="text-xs text-[#6B7487]">
+        <p className="text-xs text-[#667085]">
           In production, this action requires a backend-verified admin token and writes an immutable audit log record.
         </p>
 
